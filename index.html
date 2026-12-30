@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首頁｜台菜食堂</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand">🍳 台菜食堂 <span>家常台菜，照著做就好</span></div><nav><a href="index.html" class="active">首頁</a><a href="stirfry.html">家常小炒</a><a href="stew.html">滷味燉湯</a><a href="nightmarket.html">夜市小吃</a><a href="breakfast.html">台式早餐</a><a href="dessert.html">甜湯飲品</a></nav></header>
+<div class="wrap"><div class="hero"><h1>今天想煮哪一道台菜？</h1><p>家常小炒、滷味燉湯、夜市小吃、台式早餐、甜湯飲品，共 46 道。每道都有份量換算、步驟計時和小撇步。</p></div>
+<div class="searchbar"><input id="q" type="search" placeholder="搜尋菜名或食材，例如：雞肉、豆腐、滷肉飯"></div>
+<div class="searchbar"><input id="fridge" type="search" placeholder="冰箱有什麼？輸入食材找菜，例如：雞蛋 豆腐"></div>
+<h2>今日推薦</h2><div id="today" class="grid"></div>
+<h2>全部食譜</h2><div id="results" class="grid"></div>
+<div id="cartbox"><h3>🛒 購物清單</h3><ul id="cartlist"></ul><button class="copybtn" onclick="copyCart()">複製清單</button> <button class="copybtn" onclick="clearCart()">清空</button></div>
+</div><div id="timerbar"></div><footer>台菜食堂・食譜為家常做法整理，份量可依口味調整；肉類請確實煮熟，剩菜冷藏並儘速食用。</footer>
+<script src="data.js"></script><script src="app.js"></script><script>renderList('today',[todayPick()]);renderList('results',RECIPES);
+function applySearch(){var q=document.getElementById('q').value;var f=document.getElementById('fridge').value;
+ var list=filterByIngredients(RECIPES,f).filter(function(r){return recipeMatches(r,q);});renderList('results',list);}
+document.getElementById('q').addEventListener('input',applySearch);
+document.getElementById('fridge').addEventListener('input',applySearch);;renderCart();</script></body></html>

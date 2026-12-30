@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>甜湯飲品｜台菜食堂</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand">🍳 台菜食堂 <span>家常台菜，照著做就好</span></div><nav><a href="index.html">首頁</a><a href="stirfry.html">家常小炒</a><a href="stew.html">滷味燉湯</a><a href="nightmarket.html">夜市小吃</a><a href="breakfast.html">台式早餐</a><a href="dessert.html" class="active">甜湯飲品</a></nav></header>
+<div class="wrap"><h1>甜湯飲品</h1><div class="searchbar"><input id="q" type="search" placeholder="在甜湯飲品裡搜尋菜名或食材"></div><div id="list"></div>
+<div id="cartbox"><h3>🛒 購物清單</h3><ul id="cartlist"></ul><button class="copybtn" onclick="copyCart()">複製清單</button> <button class="copybtn" onclick="clearCart()">清空</button></div>
+</div><div id="timerbar"></div><footer>台菜食堂・食譜為家常做法整理，份量可依口味調整；肉類請確實煮熟，剩菜冷藏並儘速食用。</footer>
+<script src="data.js"></script><script src="app.js"></script><script>var CAT='甜湯飲品';function draw(){var q=document.getElementById('q').value;
+     var list=RECIPES.filter(function(r){return r.category===CAT&&recipeMatches(r,q);});
+     document.getElementById('list').innerHTML=list.length?list.map(recipeBlock).join(''):'<p>找不到符合的菜。</p>';}
+     draw();document.getElementById('q').addEventListener('input',draw);
+     if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView();};renderCart();</script></body></html>
